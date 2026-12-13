@@ -73,3 +73,5 @@ footer.foot .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:
 .auth .note{margin-top:16px;font-size:12.5px;color:#6f8297;text-align:center;line-height:1.45}
 @media(max-width:900px){.hero .wrap,.split{grid-template-columns:1fr}.grid3,.steps{grid-template-columns:1fr 1fr}.hero h1{font-size:40px}.nav .links{display:none}}
 @media(max-width:560px){.grid3,.steps{grid-template-columns:1fr}}
+
+footer.foot .credit{margin-top:14px;justify-content:center;color:var(--txt,#cbd5e1)}footer.foot .credit b{color:#2ee6c2}
