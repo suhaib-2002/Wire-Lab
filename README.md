@@ -2,7 +2,8 @@
 
 A browser-based circuit and IoT simulator in the spirit of Tinkercad Circuits, extended with ESP32 / ESP8266 / Arduino Mega / Nano boards, a virtual Wi-Fi + MQTT / Adafruit IO / Blynk cloud, and a drag-and-drop dashboard designer. Test an IoT project without any hardware.
 
-**Live demo:** https://wirelab-opal.vercel.app
+**Live demo:** https://wirelab-opal.vercel.app  
+**Demo video (3 min, narrated, with subtitles):** [demo/suhaib-mscs26009.mp4](demo/suhaib-mscs26009.mp4)
 
 ## Features
 - **Accounts** – register / log in (stored locally in your browser), per-user project library with autosave.
