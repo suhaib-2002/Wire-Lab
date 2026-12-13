@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WireLab – workspace</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/app2.css">
+</head>
+<body class="v-circuit">
+<nav id="nav">
+  <a class="logo" href="index.html" title="Back to the website"><svg viewBox="0 0 32 32" width="24" height="24"><rect x="1" y="1" width="30" height="30" rx="8" fill="#19c3a6"/><path d="M6 20h5l3-9 4 12 3-7h5" fill="none" stroke="#08201b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Wire<b>Lab</b></span></a>
+  <div class="navtabs" id="navTabs">
+    <button data-view="projects">▦ Projects</button>
+    <button data-view="circuit" class="on">⚡ Circuit Designer</button>
+    <button data-view="dash">◧ Dashboard Designer</button>
+    <button data-view="guide">? Guide</button>
+  </div>
+  <input id="projName" class="pname" value="" placeholder="Project name" spellcheck="false" title="Rename project" hidden>
+  <span id="saveState" class="savest" hidden></span>
+  <span class="grow"></span>
+  <span id="navRunBox" hidden><button id="navRun" class="primary">▶ Run</button> <button id="navStop" disabled>■ Stop</button></span>
+  <div id="userMenu"><button id="userBtn" class="userbtn"><span class="av" id="userAv">U</span><span id="userName">User</span> ▾</button>
+    <div id="userDrop" hidden><div class="um-h"><b id="umName"></b><small id="umEmail"></small></div><button data-go="projects">My projects</button><button id="umHelp">Help &amp; shortcuts</button><button id="umOut" class="danger">Log out</button></div></div>
+</nav>
+<header id="top">
+    <label class="sel"><span>Board</span>
+    <select id="boardSel"></select></label>
+  <div class="grow"></div>
+  <button id="btnRun" class="primary" title="Compile the sketch and start the simulation (Ctrl+Enter)">▶ Start simulation</button>
+  <button id="btnStop" disabled title="Stop the simulation">■ Stop</button>
+  <div class="sep"></div>
+  <button id="btnNew" title="Clear workspace">New</button>
+  <button id="btnSave" title="Download project (.json)">Save</button>
+  <button id="btnOpen" title="Open project file">Open</button>
+  <button id="btnHelp" title="Help">?</button>
+  <input type="file" id="fileOpen" accept=".json,application/json" hidden>
+</header>
+
+<section id="view-projects" hidden></section>
+<section id="view-guide" hidden></section>
+
+<section id="view-dash" hidden>
+  <aside id="dpal">
+    <div class="dh">Widgets</div>
+    <div class="dsub">Drag onto the canvas, or click to add</div>
+    <div id="dpalList"></div>
+  </aside>
+  <div id="dcenter">
+    <div class="dtool">
+      <div class="modes"><button id="dmEdit" class="on">✎ Design</button><button id="dmLive">▶ Live</button></div>
+      <span id="dStat"></span>
+      <span class="grow"></span>
+      <span class="mini" id="dDevice"></span>
+      <button id="dRun" class="primary">▶ Run simulation</button><button id="dStop" disabled>■ Stop</button>
+      <button id="dClear" class="danger" title="Remove all widgets">Clear</button>
+    </div>
+    <div id="dscroll"><div id="dcanvas"><div id="dempty">Drag a widget here to start building your dashboard</div></div></div>
+  </div>
+  <aside id="dprops"></aside>
+</section>
+
+<main id="main">
+  <aside id="palette">
+    <input id="palSearch" type="search" placeholder="Search components…" autocomplete="off">
+    <div id="palList"></div>
+  </aside>
+
+  <section id="center">
+    <div id="wsWrap">
+      <svg id="ws" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#b6c2cf"/></pattern>
+          <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5"/></filter>
+          <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9edef"/><stop offset=".5" stop-color="#b9c0c4"/><stop offset="1" stop-color="#8e969b"/></linearGradient>
+          <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient>
+        </defs>
+        <g id="vp">
+          <rect x="-6000" y="-6000" width="12000" height="12000" fill="url(#dots)" id="gridRect"/>
+          <g id="layerParts"></g>
+          <g id="layerWires"></g>
+          <g id="layerPins"></g>
+          <g id="layerDraft"></g>
+        </g>
+      </svg>
+      <div id="hud">
+        <button id="zoomIn" title="Zoom in">+</button><button id="zoomOut" title="Zoom out">−</button><button id="zoomFit" title="Fit all">⤢</button>
+      </div>
+      <div id="status"><span id="stLed"></span><span id="stTxt">Stopped</span></div>
+      <div id="inspector" hidden></div>
+      <div id="tip" hidden></div>
+      <div id="emptyHint" hidden>Drag components from the left, then click one pin and another to wire them.</div>
+      <div id="liveCtl"></div>
+    </div>
+  </section>
+
+  <div id="vsplit" title="Drag to resize"></div>
+
+  <section id="right">
+    <nav class="tabs" id="rightTabs">
+      <button data-tab="code" class="on">Code</button>
+      <button data-tab="net">Network</button>
+    </nav>
+    <div class="pane on" id="pane-code">
+      <div class="codebar">
+        <button id="cRun" class="primary">▶ Upload &amp; run</button>
+        <button id="cStop" disabled>■ Stop</button>
+        <span class="sep"></span>
+        <button id="cPause" disabled title="Pause at the next line">⏸ Pause</button>
+        <button id="cStep" disabled title="Run to next line (F10)">⤓ Step</button>
+        <button id="cCont" disabled title="Continue (F8)">⏵ Continue</button>
+        <span class="sep"></span>
+        <label class="mini">Speed <select id="speedSel"><option value="0.25">¼×</option><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="5">5×</option><option value="10">10×</option></select></label>
+        <button id="cInfo" title="Download sketch (.ino)">⬇ .ino</button>
+        <span class="grow"></span>
+        <span id="codeStatus" class="chip">stopped</span>
+      </div>
+      <div id="editor"></div>
+      <div id="probs" hidden></div>
+      <div id="vars"><div class="vh">Variables <small id="varsNote"></small></div><div id="varsBody"><em>Start the simulation to watch your variables. Click the line-number gutter to set a breakpoint.</em></div></div>
+    </div>
+    <div class="pane" id="pane-net"></div>
+  </section>
+</main>
+
+<div id="hsplit" title="Drag to resize"></div>
+<section id="dock">
+  <nav class="tabs" id="dockTabs">
+    <button data-tab="serial" class="on">Serial Monitor</button>
+    <button data-tab="plot">Serial Plotter</button>
+    <button data-tab="netlog">Network log <span id="netCount" class="badge" hidden>0</span></button>
+    <button data-tab="out">Output <span id="outCount" class="badge err" hidden>0</span></button>
+    <span class="grow"></span>
+    <button id="dockToggle" class="ghost" title="Collapse / expand">▾</button>
+  </nav>
+  <div class="dpane on" id="dp-serial">
+    <div class="serbar">
+      <input id="serIn" placeholder="Type a message for the sketch (Serial.read…) and press Enter" autocomplete="off">
+      <select id="serEnd"><option value="">No line ending</option><option value="\n" selected>Newline</option><option value="\r">Carriage return</option><option value="\r\n">Both NL &amp; CR</option></select>
+      <button id="serSend">Send</button>
+      <select id="serBaud"></select>
+      <label class="mini" title="Automatically set the monitor baud rate to the one the sketch uses"><input type="checkbox" id="serAutoBaud" checked> Auto baud</label>
+      <label class="mini"><input type="checkbox" id="serAuto" checked> Autoscroll</label>
+      <label class="mini"><input type="checkbox" id="serTs"> Timestamp</label>
+      <button id="serClear">Clear</button>
+    </div>
+    <div id="serWarn" hidden></div>
+    <pre id="serOut"></pre>
+  </div>
+  <div class="dpane" id="dp-plot"><canvas id="plotCv"></canvas><div id="plotLegend"></div><button id="plotClear" class="ghost">Clear</button></div>
+  <div class="dpane" id="dp-netlog"><div class="serbar"><span class="mini">MQTT · Wi-Fi · Blynk · HTTP traffic between your device and the virtual cloud</span><span class="grow"></span><button id="nlClear">Clear</button></div><div id="nlOut" class="logbox"></div></div>
+  <div class="dpane" id="dp-out"><div class="serbar"><span class="mini">Compiler messages, warnings and runtime errors</span><span class="grow"></span><button id="outClear">Clear</button></div><div id="outOut" class="logbox"></div></div>
+</section>
+
+<div id="modal" hidden><div class="card" id="modalCard"></div></div>
+
+<script src="js/auth.js"></script>
+<script src="js/solver.js"></script>
+<script src="js/boards.js"></script>
+<script src="js/parts.js"></script>
+<script src="js/parts2.js"></script>
+<script src="js/parts3.js"></script>
+<script src="js/parts4.js"></script>
+<script src="js/parts5.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/compiler.js"></script>
+<script src="js/cloud.js"></script>
+<script src="js/runtime.js"></script>
+<script src="js/libs2.js"></script>
+<script src="js/libs3.js"></script>
+<script src="js/examples.js"></script>
+<script src="js/examples2.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/workspace.js"></script>
+<script src="js/panels.js"></script>
+<script src="js/guide.js"></script>
+<script src="js/dashdesigner.js"></script>
+<script src="js/app.js"></script>
+<script src="js/shell.js"></script>
+</body>
+</html>

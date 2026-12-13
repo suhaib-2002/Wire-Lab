@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WireLab – design circuits, write code, build IoT dashboards</title>
+<meta name="description" content="Browser-based circuit and IoT simulator: Arduino Uno/Nano/Mega, ESP32, ESP8266, MQTT, Adafruit IO and Blynk dashboards.">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body class="site">
+
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#top"><svg viewBox="0 0 32 32" width="30" height="30"><rect x="1" y="1" width="30" height="30" rx="8" fill="#19c3a6"/><path d="M6 20h5l3-9 4 12 3-7h5" fill="none" stroke="#08201b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Wire<b>Lab</b></span></a>
+  <nav class="links"><a href="#features">Features</a><a href="#how">How it works</a><a href="#boards">Boards &amp; parts</a><a href="#iot">IoT &amp; dashboards</a></nav>
+  <span class="grow"></span>
+  <span id="navAuth"><button class="btn ghost" data-auth="login">Log in</button> <button class="btn primary" data-auth="signup">Sign up free</button></span>
+</div></header>
+
+<section class="hero" id="top"><div class="wrap">
+  <div>
+    <span class="pill">● Simulate it first – wire it later</span>
+    <h1>Design circuits.<br>Write code.<br><em>Ship IoT dashboards.</em></h1>
+    <p class="lead">WireLab is a complete electronics lab in your browser: drag Arduino, ESP32 and ESP8266 boards onto a breadboard, wire real parts, write and debug code, and watch your serial monitor – then build a live MQTT, Adafruit IO or Blynk dashboard for it. No hardware, no installs.</p>
+    <div class="cta">
+      <button class="btn primary lg" data-auth="signup">Create free account →</button>
+      <button class="btn lg" data-auth="login">I already have an account</button>
+    </div>
+    <div class="stats"><div><b>5</b>boards</div><div><b>35+</b>components</div><div><b>3</b>IoT clouds</div><div><b>0</b>hardware needed</div></div>
+  </div>
+  <div class="mock">
+    <div class="bar"><i></i><i></i><i></i><span>wirelab · esp32-weather</span></div>
+    <svg viewBox="0 0 560 380" xmlns="http://www.w3.org/2000/svg">
+      <rect width="560" height="380" fill="#e9eef3"/>
+      <defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#b6c2cf"/></pattern></defs>
+      <rect width="560" height="380" fill="url(#g)"/>
+      <!-- esp32 -->
+      <rect x="30" y="40" width="250" height="96" rx="8" fill="#15181c" stroke="#000" stroke-width="2"/>
+      <rect x="120" y="50" width="104" height="76" rx="3" fill="#cfd5d9" stroke="#888"/><text x="172" y="92" text-anchor="middle" font-size="11" font-family="Arial" font-weight="700" fill="#333">ESP-WROOM-32</text>
+      <circle cx="248" cy="88" r="5" fill="#ff5566" class="blink"/><rect x="236" y="104" width="28" height="12" fill="#2a2d31"/>
+      <g fill="#caa24a">
+        <rect x="46" y="44" width="6" height="6"/><rect x="62" y="44" width="6" height="6"/><rect x="78" y="44" width="6" height="6"/><rect x="94" y="44" width="6" height="6"/>
+        <rect x="46" y="126" width="6" height="6"/><rect x="62" y="126" width="6" height="6"/><rect x="78" y="126" width="6" height="6"/><rect x="94" y="126" width="6" height="6"/>
+      </g>
+      <!-- dht -->
+      <rect x="60" y="246" width="56" height="62" rx="5" fill="#f3f4f6" stroke="#9aa"/><text x="88" y="282" text-anchor="middle" font-size="11" font-family="Arial" font-weight="700" fill="#456">DHT22</text>
+      <!-- led + resistor -->
+      <rect x="170" y="258" width="46" height="12" rx="6" fill="#d9bf8c" stroke="#8a7440"/>
+      <circle cx="262" cy="264" r="16" fill="#ff4d5d" opacity=".95"/><circle cx="262" cy="264" r="30" fill="#ff4d5d" opacity=".22" class="blink"/>
+      <!-- wires -->
+      <path d="M62 132 C62 190 80 200 88 250" stroke="#2f9e44" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M94 132 C94 170 190 190 190 258" stroke="#1d6fd8" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M216 264 L246 264" stroke="#222" stroke-width="4" fill="none"/>
+      <!-- cloud link -->
+      <path d="M280 88 C340 88 360 120 400 120" stroke="#19c3a6" stroke-width="3" fill="none" class="flow"/>
+      <!-- dashboard card -->
+      <rect x="360" y="40" width="170" height="150" rx="12" fill="#18212d" stroke="#273445"/>
+      <text x="376" y="64" font-size="11" fill="#8da0b5" font-family="Arial">Temperature</text>
+      <path d="M390 150 A52 52 0 0 1 500 150" stroke="#2a3748" stroke-width="12" fill="none" stroke-linecap="round"/>
+      <path d="M390 150 A52 52 0 0 1 462 108" stroke="#19c3a6" stroke-width="12" fill="none" stroke-linecap="round"/>
+      <text x="445" y="148" text-anchor="middle" font-size="22" font-weight="700" fill="#e3ebf3" font-family="Arial">24.6°C</text>
+      <rect x="360" y="206" width="170" height="64" rx="12" fill="#18212d" stroke="#273445"/>
+      <text x="376" y="230" font-size="11" fill="#8da0b5" font-family="Arial">Fan relay</text>
+      <rect x="470" y="222" width="44" height="24" rx="12" fill="#19c3a6"/><circle cx="502" cy="234" r="9" fill="#fff"/>
+      <rect x="30" y="316" width="500" height="48" rx="8" fill="#0a0f15"/>
+      <text x="44" y="336" font-size="11" fill="#7fd" font-family="Consolas,monospace">WiFi connected, IP: 192.168.1.185</text>
+      <text x="44" y="352" font-size="11" fill="#7fd" font-family="Consolas,monospace">Published T=24.60 H=47.9 → io.adafruit.com</text>
+    </svg>
+  </div>
+</div></section>
+
+<section class="block" id="features"><div class="wrap">
+  <div class="eyebrow">Everything in one place</div>
+  <h2 class="title">A full lab, a code editor and a cloud dashboard</h2>
+  <p class="sub">Built for students, makers and teachers who want to try ideas safely – a wrong wire can't burn your hardware here (but WireLab will tell you exactly why it would have).</p>
+  <div class="grid3">
+    <div class="card"><div class="ic">🔌</div><h3>Circuit designer</h3><p>Drag boards, breadboards, resistors, LEDs, motors, drivers and sensors onto the canvas. Click pin-to-pin to wire. A real DC solver computes every voltage.</p></div>
+    <div class="card"><div class="ic">⌨️</div><h3>Code, run &amp; debug</h3><p>Write Arduino C++ with syntax highlighting, compile with readable errors, set breakpoints, step through lines and watch variables live.</p></div>
+    <div class="card"><div class="ic">📟</div><h3>Serial monitor &amp; plotter</h3><p>Baud-rate aware serial monitor, line endings, timestamps and a live plotter – the same workflow you use with a real board.</p></div>
+    <div class="card"><div class="ic">📡</div><h3>Virtual Wi-Fi &amp; cloud</h3><p>Access points, passwords, signal strength, latency and packet loss. Pull the plug on the internet and see how your sketch copes.</p></div>
+    <div class="card"><div class="ic">📊</div><h3>Dashboard designer</h3><p>Drag gauges, charts, switches and sliders onto a canvas and bind them to MQTT topics, Adafruit IO feeds, Blynk pins or a pin on your board.</p></div>
+    <div class="card"><div class="ic">💾</div><h3>Your projects, saved</h3><p>Every account gets its own project library. Pick up where you left off, duplicate a design, or start from a ready-made template.</p></div>
+  </div>
+</div></section>
+
+<section class="block" id="how" style="background:linear-gradient(180deg,transparent,rgba(24,33,45,.5),transparent)"><div class="wrap">
+  <div class="eyebrow">How it works</div>
+  <h2 class="title">From idea to running project in four steps</h2>
+  <p class="sub"></p>
+  <div class="steps">
+    <div class="step"><h4>Create an account</h4><p>Sign up in seconds. Your projects are saved to your own library.</p></div>
+    <div class="step"><h4>Design the circuit</h4><p>Pick a board, drag components, snap them into the breadboard and wire them up.</p></div>
+    <div class="step"><h4>Code &amp; run</h4><p>Write your sketch, press Upload &amp; run and read the output in the serial monitor.</p></div>
+    <div class="step"><h4>Build the dashboard</h4><p>Design a control panel and connect it to your device over MQTT, Adafruit IO or Blynk.</p></div>
+  </div>
+</div></section>
+
+<section class="block" id="boards"><div class="wrap split">
+  <div>
+    <div class="eyebrow">Boards &amp; parts</div>
+    <h2 class="title">Real boards, real behaviour</h2>
+    <p class="sub" style="margin-bottom:22px">Hardware gotchas are modelled, so the bugs you meet here are the bugs you'd meet on the bench.</p>
+    <ul class="list">
+      <li>Missing resistor? The LED burns out. Floating input? It reads noise.</li>
+      <li>ESP32 ADC2 stops working while Wi-Fi is on. Input-only pins can't drive outputs.</li>
+      <li>Wrong I2C address or baud rate? The OLED stays black, the monitor shows garbage.</li>
+      <li>Motors through an L298N or a transistor with a flyback diode – direction, PWM speed, stall.</li>
+    </ul>
+  </div>
+  <div>
+    <div class="boards">
+      <div class="bchip">Arduino Uno<small>ATmega328P</small></div><div class="bchip">Arduino Nano<small>ATmega328P</small></div><div class="bchip">Arduino Mega<small>ATmega2560</small></div>
+      <div class="bchip">ESP32 DevKit<small>Wi-Fi + BT</small></div><div class="bchip">NodeMCU ESP8266<small>Wi-Fi</small></div>
+    </div>
+    <p style="color:var(--mut);margin-top:22px">Resistors · LEDs · RGB LED · buttons · potentiometers · LDR · DHT11/22 · HC-SR04 · PIR · soil &amp; gas sensors · servos · DC &amp; stepper motors · L298N · relay · buzzer · LCD · OLED · NeoPixels · breadboard…</p>
+  </div>
+</div></section>
+
+<section class="block" id="iot"><div class="wrap split">
+  <div class="mock" style="padding:22px">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:13px">
+      <div class="card" style="padding:14px"><div style="color:var(--mut)">MQTT</div><b>broker.hivemq.com</b><div style="color:var(--ok);margin-top:6px">● connected</div></div>
+      <div class="card" style="padding:14px"><div style="color:var(--mut)">Adafruit IO</div><b>user/feeds/temp</b><div style="color:var(--ok);margin-top:6px">● connected</div></div>
+      <div class="card" style="padding:14px"><div style="color:var(--mut)">Blynk</div><b>V0 · V1 · V2</b><div style="color:var(--ok);margin-top:6px">● online</div></div>
+      <div class="card" style="padding:14px"><div style="color:var(--mut)">Simulated pin</div><b>ESP32 · D2</b><div style="color:var(--ok);margin-top:6px">● reading</div></div>
+    </div>
+  </div>
+  <div>
+    <div class="eyebrow">IoT &amp; dashboards</div>
+    <h2 class="title">Test the whole chain without hardware</h2>
+    <p class="sub" style="margin-bottom:22px">Your sketch connects to a simulated Wi-Fi network and cloud. Your dashboard talks to the same cloud. Flip a switch and watch the LED on your virtual board react.</p>
+    <ul class="list"><li>MQTT topics with retained messages, QoS-free simplicity</li><li>Adafruit IO feeds with username / AIO key authentication</li><li>Blynk virtual pins and BlynkTimer support</li><li>Auto-generated starter code for every widget you add</li></ul>
+  </div>
+</div></section>
+
+<div class="wrap"><div class="ctaband">
+  <h2>Ready to build something?</h2>
+  <p>Create a free account and your first circuit is two minutes away.</p>
+  <button class="btn primary lg" data-auth="signup">Get started – it's free</button>
+</div></div>
+
+<footer class="foot"><div class="wrap"><span>© WireLab · a browser-based circuit &amp; IoT simulator</span><span>Runs entirely in your browser. Accounts and projects are stored on this device.</span></div></footer>
+
+<div class="ov" id="authOv" hidden>
+  <form class="auth" id="authForm" autocomplete="on" novalidate>
+    <button type="button" class="x" id="authX" aria-label="Close">×</button>
+    <h3 id="aTitle">Welcome back</h3><p class="hint" id="aHint">Log in to open your projects.</p>
+    <div class="seg"><button type="button" data-m="login" class="on">Log in</button><button type="button" data-m="signup">Sign up</button></div>
+    <div class="fld" id="fName" hidden><label for="aName">Full name</label><input id="aName" autocomplete="name" placeholder="Ada Lovelace"></div>
+    <div class="fld"><label for="aEmail">Email</label><input id="aEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
+    <div class="fld"><label for="aPass">Password</label><div class="pwrap"><input id="aPass" type="password" autocomplete="current-password" placeholder="At least 6 characters"><button type="button" id="aShow">Show</button></div></div>
+    <div class="fld" id="fPass2" hidden><label for="aPass2">Confirm password</label><input id="aPass2" type="password" autocomplete="new-password" placeholder="Repeat password"></div>
+    <div class="err" id="aErr" role="alert"></div>
+    <button class="btn primary lg" id="aGo" type="submit">Log in</button>
+    <div class="foot" id="aFoot">New here? <a data-m="signup">Create an account</a></div>
+    <div class="note">Accounts are stored locally in this browser – there is no server. Don't reuse an important password.</div>
+  </form>
+</div>
+
+<script src="js/auth.js"></script>
+<script>
+(function () {
+  const A = WL.auth, $ = (s) => document.querySelector(s);
+  let mode = 'login';
+  const goApp = () => (location.href = 'app.html');
+  function paintNav() {
+    const u = A.current();
+    if (u) {
+      $('#navAuth').innerHTML = '<span style="color:var(--mut);margin-right:12px">Hi, ' + u.name.replace(/</g, '&lt;') + '</span><a class="btn primary" href="app.html">Open workspace →</a>';
+      document.querySelectorAll('[data-auth]').forEach((b) => { b.textContent = 'Open workspace →'; b.onclick = goApp; });
+    }
+  }
+  function setMode(m) {
+    mode = m; const su = m === 'signup';
+    document.querySelectorAll('.seg button').forEach((b) => b.classList.toggle('on', b.dataset.m === m));
+    $('#fName').hidden = !su; $('#fPass2').hidden = !su; $('#aErr').textContent = '';
+    $('#aTitle').textContent = su ? 'Create your account' : 'Welcome back';
+    $('#aHint').textContent = su ? 'Free forever. Takes ten seconds.' : 'Log in to open your projects.';
+    $('#aGo').textContent = su ? 'Create account' : 'Log in';
+    $('#aPass').autocomplete = su ? 'new-password' : 'current-password';
+    $('#aFoot').innerHTML = su ? 'Already registered? <a data-m="login">Log in</a>' : 'New here? <a data-m="signup">Create an account</a>';
+    $('#aFoot a').onclick = () => setMode($('#aFoot a').dataset.m);
+  }
+  function open(m) { setMode(m); $('#authOv').hidden = false; setTimeout(() => (m === 'signup' ? $('#aName') : $('#aEmail')).focus(), 30); }
+  document.querySelectorAll('[data-auth]').forEach((b) => (b.onclick = () => open(b.dataset.auth)));
+  document.querySelectorAll('.seg button').forEach((b) => (b.onclick = () => setMode(b.dataset.m)));
+  $('#authX').onclick = () => ($('#authOv').hidden = true);
+  $('#authOv').addEventListener('mousedown', (e) => { if (e.target.id === 'authOv') $('#authOv').hidden = true; });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('#authOv').hidden = true; });
+  $('#aShow').onclick = () => { const p = $('#aPass'); p.type = p.type === 'password' ? 'text' : 'password'; $('#aShow').textContent = p.type === 'password' ? 'Show' : 'Hide'; };
+  $('#authForm').onsubmit = async (e) => {
+    e.preventDefault(); const err = $('#aErr'); err.textContent = ''; const go = $('#aGo'); go.disabled = true;
+    try {
+      if (mode === 'signup') {
+        if ($('#aPass').value !== $('#aPass2').value) throw new Error('Passwords do not match.');
+        await A.register($('#aName').value, $('#aEmail').value, $('#aPass').value);
+      } else await A.login($('#aEmail').value, $('#aPass').value);
+      goApp();
+    } catch (ex) { err.textContent = ex.message; go.disabled = false; }
+  };
+  paintNav();
+  if (location.hash === '#login') open('login'); else if (location.hash === '#signup') open('signup');
+})();
+</script>
+</body>
+</html>
