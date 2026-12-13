@@ -13,10 +13,32 @@ A browser-based circuit and IoT simulator in the spirit of Tinkercad Circuits, e
 - **Components:** resistor, LED, button, potentiometer, buzzer modules, servo, DC / stepper motor, L298N, OLED, LCD I²C, NeoPixel, 7-segment, transistors, diode, relays and more.
 - **Sensors:** DHT11/22, ultrasonic, PIR, LDR, LM35, DS18B20, soil moisture, flame, rain, sound, IR, limit switch, MQ-2/3/4/7/135/137, BME280, BME680, ADS1115, AD8232 ECG, pulse sensor, MAX485 + NPK soil sensor (Modbus).
 
-## Run it
-No build step – it is a static site.
+## Setup & run
+Requirements: any modern browser (Chrome, Edge, Firefox). Node.js 18+ is only needed to run the tests.
+
+No build step and no dependencies – it is a plain static site.
 ```
-open index.html        # or serve the folder with any static server
+git clone https://github.com/suhaib-2002/Wire-Lab.git
+cd Wire-Lab
+# option 1: just double-click index.html
+# option 2: serve it locally
+npx serve .            # or: python -m http.server 8080
+```
+Then open `index.html`, create an account (stored locally) and click **Circuit Designer**. Use the **Guide** tab for a walkthrough.
+
+## Project structure
+```
+index.html / app.html   landing + auth page, and the workspace (projects, designers, guide)
+css/                    site.css (landing), style.css + app2.css (workspace)
+js/auth.js              local accounts and per-user projects
+js/solver.js, sim.js    circuit solver (MNA) and simulation engine
+js/compiler.js          Arduino C++ subset -> JavaScript
+js/runtime.js, libs*.js Arduino runtime and libraries (Wi-Fi, MQTT, sensors, I2C, UART)
+js/cloud.js             virtual Wi-Fi / MQTT broker / Adafruit IO / Blynk
+js/boards.js, parts*.js board and component definitions and artwork
+js/dashdesigner.js      dashboard designer
+js/guide.js             in-app guide and sensor recipes
+test/                   Node test suites
 ```
 
 ## Tests
