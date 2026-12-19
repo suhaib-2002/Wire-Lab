@@ -1,7 +1,7 @@
 // Node smoke tests for the WireLab engine: node test/engine.test.js
 const path = require('path');
 globalThis.window = globalThis;
-for (const f of ['solver', 'boards', 'parts', 'parts2', 'parts3', 'parts4', 'sim', 'compiler', 'cloud', 'runtime', 'libs2']) require(path.join(__dirname, '..', 'js', f + '.js'));
+for (const f of ['solver', 'boards', 'parts', 'parts2', 'parts3', 'parts4', 'sim', 'guard', 'compiler', 'cloud', 'runtime', 'libs2']) require(path.join(__dirname, '..', 'js', f + '.js'));
 const WL = globalThis.WL;
 let fails = 0;
 const ok = (c, m) => { if (!c) { fails++; console.log('FAIL: ' + m); } else console.log('ok   : ' + m); };

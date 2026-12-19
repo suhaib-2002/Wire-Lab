@@ -139,6 +139,7 @@
       dash: S.dash.map((w) => { const o = Object.assign({}, w); Object.keys(o).filter((k) => k[0] === '_').forEach((k) => delete o[k]); return o; }), net: net.cfg };
   }
   function loadProject(o, fit) {
+    o = WL.guard.cleanProject(o);
     if (S.rt) { S.rt.stop(); }
     sim.resetPower(false);
     S.boardId = WL.BOARDS[o.board] ? o.board : 'uno'; S.board.type = S.boardId; S.board.rot = o.bp ? o.bp[2] : 0; S.board.x = o.bp ? o.bp[0] : 40; S.board.y = o.bp ? o.bp[1] : 40;

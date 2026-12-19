@@ -1,6 +1,6 @@
 // Behaviour checks for breadboard, motors, L298N, OLED, stepper: node test/parts2.test.js
 const path = require('path'); globalThis.window = globalThis;
-for (const f of ['solver', 'boards', 'parts', 'parts2', 'parts3', 'parts4', 'sim', 'compiler', 'cloud', 'runtime', 'libs2', 'examples', 'examples2']) require(path.join(__dirname, '..', 'js', f + '.js'));
+for (const f of ['solver', 'boards', 'parts', 'parts2', 'parts3', 'parts4', 'sim', 'guard', 'compiler', 'cloud', 'runtime', 'libs2', 'examples', 'examples2']) require(path.join(__dirname, '..', 'js', f + '.js'));
 const WL = globalThis.WL; let bad = 0;
 const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) bad++; };
 function run(id, secs, tweak) {

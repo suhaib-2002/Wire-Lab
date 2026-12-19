@@ -58,3 +58,18 @@ Accounts and projects live in your browser's localStorage only – there is no s
 
 ---
 Designed and developed by Suhaib Ahmad
+
+## Security and tests
+The app is a static site with **no server and no database**, so there is nothing for SQL injection to reach; accounts and projects stay in the browser's `localStorage` (passwords salted and hashed with PBKDF2). Client-side accounts separate projects on one device; they are not a protection against someone with access to that browser.
+
+Protections for the real risks, shared project files:
+- imported project data is cleaned before it is drawn (cross-site scripting);
+- sketches run inside a restricted scope with no access to `window`, `document`, storage or the network (`js/guard.js`);
+- Content-Security-Policy and related headers (`vercel.json`).
+
+This is defence in depth for a browser simulator, not a formally verified sandbox.
+
+```
+for f in test/*.test.js; do node $f; done          # engine, parts, examples, auth, dashboard
+npm i --no-save playwright && node test/security.e2e.js   # browser attack tests (needs Edge or Chrome)
+```

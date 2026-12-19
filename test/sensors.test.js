@@ -1,6 +1,6 @@
 // New sensors: node test/sensors.test.js
 const path = require('path'); globalThis.window = globalThis;
-for (const f of ['solver', 'boards', 'parts', 'parts2', 'parts3', 'parts4', 'parts5', 'sim', 'compiler', 'cloud', 'runtime', 'libs2', 'libs3']) require(path.join(__dirname, '..', 'js', f + '.js'));
+for (const f of ['solver', 'boards', 'parts', 'parts2', 'parts3', 'parts4', 'parts5', 'sim', 'guard', 'compiler', 'cloud', 'runtime', 'libs2', 'libs3']) require(path.join(__dirname, '..', 'js', f + '.js'));
 const WL = globalThis.WL; let bad = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) bad++; };
 function run(board, parts, wires, code, ms, tweak) {
   const sim = new WL.Sim(); const ps = parts.map((p) => ({ id: p[0], type: p[1], rt: {}, props: Object.assign({}, WL.PARTS[p[1]].props, p[2]) }));

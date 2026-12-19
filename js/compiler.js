@@ -66,8 +66,9 @@
       if (c === "'") {
         let j = i + 1, s = '';
         while (j < n && src[j] !== "'" && src[j] !== '\n') { if (src[j] === '\\') { s += src[j] + (src[j + 1] || ''); j += 2; } else { s += src[j]; j++; } }
-        strs.push('"' + (s === '"' ? '\\"' : s.replace(/"/g, '\\"')) + '"'); out += '\u0001' + (strs.length - 1) + '\u0002'; i = j + 1; continue;
+        strs.push('"' + s.replace(/\\.|"/g, (m) => (m === '"' ? '\\"' : m)) + '"'); out += '\u0001' + (strs.length - 1) + '\u0002'; i = j + 1; continue;
       }
+      if (c === '/' && WL.guard.regexStart(out)) strs.bad = 'regular expressions are not supported in sketches';
       out += c; i++;
     }
     return { code: out, strs };
@@ -78,11 +79,16 @@
     uint16_t: '__u16', word: '__u16', 'unsigned short': '__u16', byte: '__u8', uint8_t: '__u8', int8_t: '__i8', float: '__flt', double: '__flt', char: '__chr', bool: '__bool', boolean: '__bool', 'unsigned char': '__u8',
   };
 
+  const lineOf0 = (s, i) => s.slice(0, i).split('\n').length;
+
   function compile(src, boardId) {
     const errors = [], warnings = [];
-    src = src.replace(/\r/g, '');
+    src = src.replace(/[\r\u0001\u0002]/g, '');
     const lc = lexClean(src);
     let code = lc.code; const strs = lc.strs;
+    if (strs.bad) errors.push({ line: 0, msg: strs.bad });
+    const reserved = /(?<![\w$])__\w*/.exec(code);
+    if (reserved) errors.push({ line: lineOf0(code, reserved.index), msg: `'${reserved[0]}' is a reserved name` });
     const funcs = new Set(), intVars = new Set(), floatVars = new Set(), globals = [], blynk = {};
     const lineOf = (idx) => code.slice(0, idx).split('\n').length;
 
@@ -315,6 +321,11 @@
       code = lines.join('\n');
     }
 
+    /* ---- sandbox checks ---- */
+    const unsafe = WL.guard.check(code);
+    if (unsafe) errors.push({ line: 0, msg: unsafe });
+    code = WL.guard.numericIndexes(code);
+
     /* ---- restore strings ---- */
     code = code.replace(/\u0001(\d+)\u0002/g, (m, n) => strs[+n]);
 
@@ -322,10 +333,10 @@
     if (!funcs.has('loop')) errors.push({ line: 1, msg: "undefined reference to `loop'" });
 
     const uniqGlobals = [...new Set(globals)].filter((g) => g !== '');
-    const js = `with(__rt){let __n=0;${code}\nreturn {setup:typeof setup==='function'?setup:null,loop:typeof loop==='function'?loop:null,vars:()=>({${uniqGlobals.map((g) => `${g}:__v(()=>${g})`).join(',')}}),blynk:{${Object.keys(blynk).filter((k) => k !== 'connected').map((k) => `${k}:BLYNK_WRITE_V${k}`).join(',')}},connected:${blynk.connected ? 'BLYNK_CONNECTED' : 'null'}};}`;
+    const js = `with(__scope){let __n=0;${code}\nreturn {setup:typeof setup==='function'?setup:null,loop:typeof loop==='function'?loop:null,vars:()=>({${uniqGlobals.map((g) => `${g}:__v(()=>${g})`).join(',')}}),blynk:{${Object.keys(blynk).filter((k) => k !== 'connected').map((k) => `${k}:BLYNK_WRITE_V${k}`).join(',')}},connected:${blynk.connected ? 'BLYNK_CONNECTED' : 'null'}};}`;
     let fn = null;
     if (!errors.length) {
-      try { fn = new Function('__rt', js); } catch (e) { errors.push({ line: 0, msg: 'syntax error: ' + e.message }); }
+      try { const run = new Function('__scope', js); fn = (rt) => { rt.__idx = WL.guard.index; return run(WL.guard.scope(rt)); }; } catch (e) { errors.push({ line: 0, msg: 'syntax error: ' + e.message }); }
     }
     return { ok: errors.length === 0, errors, js, fn, globals: uniqGlobals, includes: includes.map((i) => i.name) };
   }

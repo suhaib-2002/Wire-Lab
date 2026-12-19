@@ -1,6 +1,6 @@
 // Compiles and runs every bundled example for 12 simulated seconds: node test/examples.test.js
 const path = require('path'); globalThis.window = globalThis;
-for (const f of ['solver', 'boards', 'parts', 'parts2', 'parts3', 'parts4', 'sim', 'compiler', 'cloud', 'runtime', 'libs2', 'examples', 'examples2']) require(path.join(__dirname, '..', 'js', f + '.js'));
+for (const f of ['solver', 'boards', 'parts', 'parts2', 'parts3', 'parts4', 'sim', 'guard', 'compiler', 'cloud', 'runtime', 'libs2', 'examples', 'examples2']) require(path.join(__dirname, '..', 'js', f + '.js'));
 const WL = globalThis.WL; let bad = 0;
 for (const ex of WL.EXAMPLES) {
   const sim = new WL.Sim();
